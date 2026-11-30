@@ -1,11 +1,10 @@
 import sys
 
-PUNCTUATION = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~"
-
 
 def ispunctuation(char: str) -> bool:
     """ Return True if char is a punctuation character """
-    return char in PUNCTUATION
+    punctuation = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~"
+    return char in punctuation
 
 
 def main():

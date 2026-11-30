@@ -1,7 +1,5 @@
 import os
 
-MARGIN = 7
-
 
 def str_pourcent(cur: int, total: int) -> str:
     """Return the pourcent as a string"""
@@ -12,7 +10,7 @@ def str_progress(cur: int, total: int) -> str:
     """Return progress bar as a string"""
     len_pourcent = len(str_pourcent(cur, total))
     len_total = len(str_total(cur, total))
-    size = os.get_terminal_size().columns - len_pourcent - len_total - MARGIN
+    size = os.get_terminal_size().columns - len_pourcent - len_total - 7
     filled = int(cur / total * size)
 
     bar = "["

@@ -40,19 +40,18 @@ MORSE = {
     "9": "----. ",
 }
 
-AUTHORIZED_CHAR = (
-    "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-    "abcdefghijklmnopqrstuvwxyz"
-    "0123456789 "
-)
-
 
 def isspacealphanum(string) -> bool:
     """ Return True if every char of string is authorized """
+    authorized_char = (
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        "abcdefghijklmnopqrstuvwxyz"
+        "0123456789 "
+    )
     if not string:
         return False
     for c in string:
-        if c not in AUTHORIZED_CHAR:
+        if c not in authorized_char:
             return False
     return True
 

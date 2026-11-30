@@ -14,7 +14,8 @@ def main():
             print("AssertionError: more than one argument is provided")
             return 1
         if len(sys.argv) == 1:
-            text = input("What is the text to count?\n")
+            print("What is the text to count?")
+            text = sys.stdin.read()
         else:
             text = sys.argv[1]
     except Exception:

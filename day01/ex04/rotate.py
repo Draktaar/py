@@ -14,12 +14,23 @@ def main():
     grayscale = np.array([[0.3], [0.59], [0.11]])
 
     crop_img = img[row:row + 400, col:col + 400]
-    gray_img = crop_img @ grayscale
+    g_arr = (crop_img @ grayscale).astype(np.uint8)
 
-    print("New shape afer slicing:", gray_img.shape, "or (400, 400)")
-    print(gray_img)
+    g_shape = g_arr.shape
+    print("The shape of image is:", g_shape, "or", (g_shape[0], g_shape[1]))
+    print(g_arr)
 
-    # transpose
+    r_arr = np.zeros((g_shape[1], g_shape[0]), dtype=np.uint8)
+    for y in range(g_shape[1]):
+        for x in range(g_shape[0]):
+            r_arr[y, x] = g_arr[x, y]
+
+    r_shape = r_arr.shape
+    print("New shape after Transpose:", r_shape)
+    print(r_arr)
+
+    plt.imshow(r_arr, cmap="gray")
+    plt.show()
 
 
 if __name__ == "__main__":

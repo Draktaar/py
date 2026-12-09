@@ -3,8 +3,8 @@ from matplotlib import pyplot as plt
 import numpy as np
 
 
-def grayscale(r: int, g: int, b: int) -> int:
-    return 0.3 * r + 0.59 * g + 0.11 * b
+# def grayscale(r: int, g: int, b: int) -> int:
+#     return 0.3 * r + 0.59 * g + 0.11 * b
 
 
 def main():
@@ -26,9 +26,10 @@ def main():
     #         gray_img[x, y] = grayscale(r, g, b)
 
     gray_arr = np.array([[0.3], [0.59], [0.11]])
-    gray_img = crop_img @ gray_arr
+    gray_img = (crop_img @ gray_arr).astype(np.uint8)
 
-    print("New shape afer slicing:", gray_img.shape, "or (400, 400)")
+    shape = gray_img.shape
+    print("New shape afer slicing:", shape, "or", (shape[0], shape[1]))
     print(gray_img)
     plt.imshow(gray_img, cmap="gray")
     plt.show()

@@ -8,7 +8,6 @@ class calculator:
     def __add__(self, other) -> None:
         self.lst = [x + other for x in self.lst]
         print(self.lst)
-
     
     def __mul__(self, other) -> None:
         self.lst = [x * other for x in self.lst]
